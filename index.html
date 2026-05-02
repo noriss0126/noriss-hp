@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>noriss株式会社 | M&Aコンサルティング</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+      background: #fff;
+      color: #1a1a1a;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* ナビゲーション */
+    .nav {
+      background: #000;
+      padding: 0 40px;
+      height: 52px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo {
+      color: #fff;
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.6);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta {
+      background: #fff;
+      color: #000;
+      padding: 7px 18px;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* ヒーロー */
+    .hero {
+      background: #f5f5f5;
+      padding: 80px 40px 72px;
+      border-bottom: 1px solid #e8e8e8;
+    }
+    .hero-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      color: #888;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: 34px;
+      font-weight: 400;
+      line-height: 1.45;
+      color: #111;
+      max-width: 600px;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+    .hero h1 strong { font-weight: 500; }
+    .hero-sub {
+      font-size: 13px;
+      color: #666;
+      line-height: 2;
+      max-width: 500px;
+      margin-bottom: 36px;
+    }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary {
+      background: #000;
+      color: #fff;
+      padding: 12px 26px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      transition: opacity 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { opacity: 0.8; }
+    .btn-secondary {
+      background: #fff;
+      color: #000;
+      padding: 12px 26px;
+      font-size: 12px;
+      border: 1px solid #ccc;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      transition: border-color 0.2s;
+      display: inline-block;
+    }
+    .btn-secondary:hover { border-color: #999; }
+
+    /* 実績バー */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-bottom: 1px solid #e8e8e8;
+    }
+    .stat {
+      padding: 22px 28px;
+      border-right: 1px solid #e8e8e8;
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-size: 26px;
+      font-weight: 400;
+      color: #111;
+      line-height: 1;
+    }
+    .stat-unit { font-size: 13px; font-weight: 400; color: #111; }
+    .stat-label {
+      font-size: 10px;
+      color: #999;
+      margin-top: 5px;
+      letter-spacing: 0.06em;
+    }
+
+    /* セクション共通 */
+    .section {
+      padding: 56px 40px;
+      border-bottom: 1px solid #e8e8e8;
+    }
+    .section.bg-light { background: #f9f9f9; }
+    .s-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: #999;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .s-title {
+      font-size: 22px;
+      font-weight: 400;
+      color: #111;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+    .s-desc {
+      font-size: 12px;
+      color: #666;
+      line-height: 1.95;
+      max-width: 520px;
+      margin-bottom: 36px;
+    }
+
+    /* サービス */
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid #e8e8e8;
+    }
+    .s-card {
+      padding: 30px 26px;
+      border-right: 1px solid #e8e8e8;
+    }
+    .s-card:last-child { border-right: none; }
+    .s-num {
+      font-size: 10px;
+      color: #bbb;
+      letter-spacing: 0.12em;
+      margin-bottom: 16px;
+    }
+    .s-tag {
+      display: inline-block;
+      font-size: 9px;
+      padding: 3px 9px;
+      border: 1px solid #ddd;
+      color: #888;
+      margin-bottom: 12px;
+      letter-spacing: 0.06em;
+    }
+    .s-card h3 {
+      font-size: 14px;
+      font-weight: 500;
+      color: #111;
+      margin-bottom: 10px;
+    }
+    .s-card p {
+      font-size: 11px;
+      color: #777;
+      line-height: 1.9;
+    }
+    .s-card-link {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 11px;
+      color: #000;
+      border-bottom: 1px solid #000;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    /* ターゲット */
+    .target-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid #e8e8e8;
+    }
+    .t-card {
+      padding: 34px 30px;
+      background: #fff;
+    }
+    .t-card:first-child {
+      border-right: 1px solid #e8e8e8;
+      background: #f7f7f7;
+    }
+    .t-badge {
+      display: inline-block;
+      font-size: 9px;
+      padding: 3px 10px;
+      background: #111;
+      color: #fff;
+      margin-bottom: 14px;
+      letter-spacing: 0.08em;
+    }
+    .t-badge.light {
+      background: #fff;
+      color: #555;
+      border: 1px solid #ddd;
+    }
+    .t-card h3 {
+      font-size: 16px;
+      font-weight: 400;
+      color: #111;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+    .t-card ul { list-style: none; }
+    .t-card ul li {
+      font-size: 12px;
+      color: #666;
+      padding: 7px 0;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .t-card ul li:last-child { border-bottom: none; }
+    .t-card ul li::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      background: #bbb;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* フロー */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border: 1px solid #e8e8e8;
+    }
+    .flow-step {
+      padding: 24px 20px;
+      border-right: 1px solid #e8e8e8;
+    }
+    .flow-step:last-child { border-right: none; }
+    .flow-num {
+      font-size: 10px;
+      color: #bbb;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+    .flow-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: #111;
+      margin-bottom: 6px;
+    }
+    .flow-desc {
+      font-size: 11px;
+      color: #999;
+      line-height: 1.7;
+    }
+
+    /* 会社概要 */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+    .about-img {
+      background: #f0f0f0;
+      height: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 1px solid #ccc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 400;
+      color: #888;
+    }
+    .about-img-label {
+      font-size: 10px;
+      color: #aaa;
+      letter-spacing: 0.08em;
+    }
+    .about-name {
+      font-size: 16px;
+      font-weight: 500;
+      color: #111;
+      margin-bottom: 3px;
+    }
+    .about-role {
+      font-size: 10px;
+      color: #aaa;
+      letter-spacing: 0.06em;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+    .about-text p {
+      font-size: 13px;
+      color: #555;
+      line-height: 2;
+      margin-bottom: 12px;
+    }
+
+    /* お問い合わせ */
+    .contact-section {
+      background: #f5f5f5;
+      padding: 56px 40px;
+      border-bottom: 1px solid #e8e8e8;
+    }
+    .contact-inner { max-width: 520px; }
+    .form-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .form-wrap input,
+    .form-wrap select,
+    .form-wrap textarea {
+      width: 100%;
+      background: #fff;
+      border: 1px solid #ddd;
+      padding: 11px 14px;
+      color: #111;
+      font-size: 12px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+    }
+    .form-wrap input::placeholder,
+    .form-wrap textarea::placeholder { color: #bbb; }
+    .form-wrap select { color: #999; cursor: pointer; }
+    .form-wrap textarea { height: 100px; resize: none; }
+    .form-wrap input:focus,
+    .form-wrap select:focus,
+    .form-wrap textarea:focus { border-color: #999; }
+    .submit-btn {
+      background: #000;
+      color: #fff;
+      border: none;
+      padding: 13px 32px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      letter-spacing: 0.06em;
+      width: fit-content;
+      transition: opacity 0.2s;
+    }
+    .submit-btn:hover { opacity: 0.8; }
+
+    /* フッター */
+    .footer {
+      background: #000;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-logo {
+      color: rgba(255,255,255,0.4);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+    }
+    .footer-copy {
+      color: rgba(255,255,255,0.25);
+      font-size: 10px;
+    }
+
+    /* レスポンシブ */
+    @media (max-width: 768px) {
+      .nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 48px 20px; }
+      .hero h1 { font-size: 24px; }
+      .stats { grid-template-columns: repeat(3, 1fr); }
+      .stat:nth-child(4), .stat:nth-child(5) { border-top: 1px solid #e8e8e8; }
+      .section { padding: 40px 20px; }
+      .service-grid { grid-template-columns: 1fr; }
+      .s-card { border-right: none; border-bottom: 1px solid #e8e8e8; }
+      .s-card:last-child { border-bottom: none; }
+      .target-grid { grid-template-columns: 1fr; }
+      .t-card:first-child { border-right: none; border-bottom: 1px solid #e8e8e8; }
+      .flow-grid { grid-template-columns: 1fr 1fr; }
+      .flow-step:nth-child(2n) { border-right: none; }
+      .flow-step { border-bottom: 1px solid #e8e8e8; }
+      .about-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .contact-section { padding: 40px 20px; }
+      .footer { padding: 16px 20px; flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ナビゲーション -->
+  <nav class="nav">
+    <a href="#" class="nav-logo">noriss</a>
+    <div class="nav-links">
+      <a href="#services">サービス</a>
+      <a href="#results">実績</a>
+      <a href="#process">プロセス</a>
+      <a href="#about">会社概要</a>
+      <a href="#contact">お問い合わせ</a>
+      <a href="#contact" class="nav-cta">無料相談</a>
+    </div>
+  </nav>
+
+  <!-- ヒーロー -->
+  <section class="hero">
+    <div class="hero-eyebrow">M&A Consulting</div>
+    <h1>企業の未来を、<br><strong>最善の形でつなぐ。</strong></h1>
+    <p class="hero-sub">
+      中小企業オーナーの事業承継から、スタートアップの戦略的EXITまで。<br>
+      norissは独立系M&Aコンサルティングファームとして、<br>
+      企業の大切な意思決定に寄り添います。
+    </p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">無料相談を申し込む</a>
+      <a href="#services" class="btn-secondary">サービスを見る</a>
+    </div>
+  </section>
+
+  <!-- 実績バー -->
+  <div class="stats" id="results">
+    <div class="stat">
+      <div class="stat-num">50<span class="stat-unit">+</span></div>
+      <div class="stat-label">M&A支援実績</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">15</div>
+      <div class="stat-label">対応業種</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3<span class="stat-unit">ヶ月〜</span></div>
+      <div class="stat-label">最短成約期間</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100<span class="stat-unit">%</span></div>
+      <div class="stat-label">完全成功報酬制</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">0</div>
+      <div class="stat-label">着手金</div>
+    </div>
+  </div>
+
+  <!-- サービス -->
+  <section class="section" id="services">
+    <div class="s-eyebrow">Services</div>
+    <div class="s-title">サービス内容</div>
+    <p class="s-desc">売り手・買い手双方の立場を深く理解し、最適なM&Aの実現をサポートします。</p>
+    <div class="service-grid">
+      <div class="s-card">
+        <div class="s-num">01</div>
+        <div class="s-tag">中小企業オーナー向け</div>
+        <h3>事業承継・会社売却</h3>
+        <p>後継者不在や引退を検討中のオーナー様へ。譲渡先の選定から交渉・クロージングまで一貫してサポートします。</p>
+        <a href="#contact" class="s-card-link">詳しく見る →</a>
+      </div>
+      <div class="s-card">
+        <div class="s-num">02</div>
+        <div class="s-tag">スタートアップ向け</div>
+        <h3>EXIT・M&Aアドバイザリー</h3>
+        <p>戦略的EXITを支援。バリュエーション算定から買い手候補の選定、デューデリジェンス対応まで対応します。</p>
+        <a href="#contact" class="s-card-link">詳しく見る →</a>
+      </div>
+      <div class="s-card">
+        <div class="s-num">03</div>
+        <div class="s-tag">買い手企業向け</div>
+        <h3>買収戦略・PMI支援</h3>
+        <p>成長戦略としてのM&A活用を検討する企業様に、ターゲット選定から買収後の統合まで伴走支援します。</p>
+        <a href="#contact" class="s-card-link">詳しく見る →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ターゲット -->
+  <section class="section bg-light">
+    <div class="s-eyebrow">For Whom</div>
+    <div class="s-title">こんな方に選ばれています</div>
+    <div class="target-grid">
+      <div class="t-card">
+        <div class="t-badge">中小企業オーナー</div>
+        <h3>長年育てた会社を、<br>次の世代へ。</h3>
+        <ul>
+          <li>後継者が見つからない</li>
+          <li>会社の価値を最大化して売却したい</li>
+          <li>従業員・取引先を守りたい</li>
+          <li>信頼できる専門家に相談したい</li>
+        </ul>
+      </div>
+      <div class="t-card">
+        <div class="t-badge light">スタートアップ</div>
+        <h3>戦略的EXITで、<br>次のステージへ。</h3>
+        <ul>
+          <li>IPOよりM&AでのEXITを検討している</li>
+          <li>企業価値を正しく評価してほしい</li>
+          <li>買い手候補を幅広く探したい</li>
+          <li>VCへの説明含めてサポートしてほしい</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- プロセス -->
+  <section class="section" id="process">
+    <div class="s-eyebrow">Process</div>
+    <div class="s-title">M&Aの流れ</div>
+    <p class="s-desc">初回相談から成約まで、すべての工程をワンストップでサポートします。</p>
+    <div class="flow-grid">
+      <div class="flow-step">
+        <div class="flow-num">Step 01</div>
+        <div class="flow-title">無料相談</div>
+        <div class="flow-desc">現状・目標をヒアリング</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">Step 02</div>
+        <div class="flow-title">企業価値算定</div>
+        <div class="flow-desc">バリュエーション実施</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">Step 03</div>
+        <div class="flow-title">候補先選定</div>
+        <div class="flow-desc">マッチング・打診</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">Step 04</div>
+        <div class="flow-title">交渉・DD</div>
+        <div class="flow-desc">条件交渉・デューデリ</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">Step 05</div>
+        <div class="flow-title">契約・成約</div>
+        <div class="flow-desc">最終契約・クロージング</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 会社概要 -->
+  <section class="section" id="about">
+    <div class="s-eyebrow">About</div>
+    <div class="s-title">会社概要・代表メッセージ</div>
+    <div class="about-grid">
+      <div class="about-img">
+        <div class="avatar">N</div>
+        <div class="about-img-label">代表取締役</div>
+      </div>
+      <div>
+        <div class="about-name">○○ ○○</div>
+        <div class="about-role">代表取締役 / noriss株式会社</div>
+        <div class="about-text">
+          <p>日本の中小企業とスタートアップが抱える「出口戦略」の課題に、真剣に向き合いたい。そんな想いからnorissを立ち上げました。</p>
+          <p>M&Aはゴールではなく、次のステージへの入口です。オーナー様の想いを丁寧に受け取り、最善の形でつなぐことが私たちの使命です。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- お問い合わせ -->
+  <section class="contact-section" id="contact">
+    <div class="contact-inner">
+      <div class="s-eyebrow">Contact</div>
+      <div class="s-title">まずは無料でご相談ください</div>
+      <p class="s-desc">秘密厳守・完全成功報酬制。初回相談は無料です。</p>
+      <div class="form-wrap">
+        <div class="form-row">
+          <input type="text" placeholder="お名前" />
+          <input type="text" placeholder="会社名" />
+        </div>
+        <input type="email" placeholder="メールアドレス" />
+        <select>
+          <option value="">ご相談内容を選択</option>
+          <option>事業承継・会社売却</option>
+          <option>スタートアップのEXIT</option>
+          <option>買収・M&A戦略</option>
+          <option>その他</option>
+        </select>
+        <textarea placeholder="ご相談内容・状況をお聞かせください"></textarea>
+        <button class="submit-btn">送信する →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- フッター -->
+  <footer class="footer">
+    <div class="footer-logo">noriss Inc.</div>
+    <div class="footer-copy">© 2026 noriss株式会社 All rights reserved.</div>
+  </footer>
+
+</body>
+</html>
